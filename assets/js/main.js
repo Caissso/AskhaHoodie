@@ -7,12 +7,14 @@
 
   const STORAGE_KEY = 'askha-bag-v1';
   const COLORS = {
+    cargo: { img: 'assets/img/cargo-pants.png' },
     asphalt: { body: '#1a1a1a', print: '#c6ff00', string: '#efede6' },
     concrete: { body: '#9c9a94', print: '#111', string: '#111' },
     acid: { body: '#c6ff00', print: '#111', string: '#111' },
     brick: { body: '#b3401f', print: '#efede6', string: '#efede6' }
   };
 
+  const shortName = (name) => name.replace(/^ASKHA\s+/, '');
   const fmt = (n) => n.toLocaleString('ru-RU').replace(/ /g, ' ') + ' ₽';
 
   /* ---------- Тост ---------- */
@@ -58,8 +60,9 @@
 
   function hoodieSvg(id) {
     const c = COLORS[id] || COLORS.asphalt;
+    if (c.img) return '<img class="drawer-photo" src="' + c.img + '" alt="">';
     return '<svg viewBox="0 0 400 420" aria-hidden="true" style="color:' + c.body +
-      ';--print:' + c.print + ';--string:' + c.string + '"><use href="#hoodie"/></svg>';
+      ';--print:' + c.print + ';--string:' + c.string + '"><use href="#' + (c.model || 'hoodie') + '"/></svg>';
   }
 
   function render() {
@@ -82,7 +85,7 @@
           '</div>' +
         '</div>' +
         '<span class="drawer-item-price">' + fmt(item.qty * item.price) + '</span>';
-      $('.drawer-item-name', li).textContent = item.name.replace('ASKHA Hoodie — ', '');
+      $('.drawer-item-name', li).textContent = shortName(item.name);
       $$('button', li).forEach((b) => b.addEventListener('click', () => {
         if (b.dataset.act === 'inc') bag[i].qty = Math.min(bag[i].qty + 1, 5);
         else bag[i].qty -= 1;
@@ -157,7 +160,7 @@
       countEl.classList.remove('bump');
       void countEl.offsetWidth;
       countEl.classList.add('bump');
-      toast(card.dataset.name.replace('ASKHA Hoodie — ', '') + ', ' + size + ' — в корзине');
+      toast(shortName(card.dataset.name) + ', ' + size + ' — в корзине');
     });
   });
 
