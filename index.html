@@ -3,72 +3,357 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Askha Hoodie</title>
-  <meta name="description" content="Askha — худи из плотного хлопка.">
-  <link rel="stylesheet" href="assets/styles.css">
+  <title>ASKHA — Street Uniform. Drop 01</title>
+  <meta name="description" content="ASKHA — тяжёлые оверсайз худи для улицы. Drop 01: четыре цвета, 480 GSM, ограниченный тираж.">
+  <meta name="theme-color" content="#0b0b0b">
+  <meta property="og:title" content="ASKHA — Street Uniform. Drop 01">
+  <meta property="og:description" content="Тяжёлые оверсайз худи для улицы. Ограниченный тираж.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
+  <!-- Одна SVG-модель худи на весь сайт: цвет берётся из color, принт из --print -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="hoodie" viewBox="0 0 400 420">
+        <!-- рукава -->
+        <path d="M130 104 L76 128 Q52 180 40 352 L84 362 Q96 250 114 186 Z" fill="currentColor"/>
+        <path d="M270 104 L324 128 Q348 180 360 352 L316 362 Q304 250 286 186 Z" fill="currentColor"/>
+        <!-- манжеты -->
+        <path d="M40 352 L84 362 L82 386 L36 376 Z" fill="currentColor"/>
+        <path d="M360 352 L316 362 L318 386 L364 376 Z" fill="currentColor"/>
+        <!-- корпус -->
+        <path d="M130 104 Q200 88 270 104 L288 186 L292 378 Q200 392 108 378 L112 186 Z" fill="currentColor"/>
+        <!-- резинка низа -->
+        <path d="M108 378 Q200 392 292 378 L292 402 Q200 416 108 402 Z" fill="currentColor"/>
+        <!-- тени -->
+        <g fill="#000" opacity=".2">
+          <path d="M40 352 L84 362 L82 386 L36 376 Z"/>
+          <path d="M360 352 L316 362 L318 386 L364 376 Z"/>
+          <path d="M108 378 Q200 392 292 378 L292 402 Q200 416 108 402 Z"/>
+          <path d="M112 186 L108 378 Q118 380 128 381 L132 200 Z"/>
+          <path d="M288 186 L292 378 Q282 380 272 381 L268 200 Z"/>
+          <path d="M84 362 Q96 250 114 186 L118 196 Q102 260 92 364 Z"/>
+          <path d="M316 362 Q304 250 286 186 L282 196 Q298 260 308 364 Z"/>
+        </g>
+        <!-- рубчик -->
+        <g stroke="#000" stroke-opacity=".28" stroke-width="2">
+          <path d="M124 384 V404 M140 386 V407 M156 387 V409 M172 388 V410 M188 388 V411 M204 388 V411 M220 388 V410 M236 387 V409 M252 386 V407 M268 384 V404 M284 381 V402"/>
+          <path d="M46 356 L43 378 M56 358 L53 380 M66 360 L63 382 M76 361 L74 384"/>
+          <path d="M354 356 L357 378 M344 358 L347 380 M334 360 L337 382 M324 361 L326 384"/>
+        </g>
+        <!-- капюшон -->
+        <path d="M138 110 Q126 36 200 26 Q274 36 262 110 Q232 132 200 132 Q168 132 138 110 Z" fill="currentColor"/>
+        <path d="M138 110 Q126 36 200 26 Q150 50 152 112 Z" fill="#000" opacity=".14"/>
+        <path d="M160 106 Q158 58 200 52 Q242 58 240 106 Q222 120 200 120 Q178 120 160 106 Z" fill="#000" opacity=".42"/>
+        <!-- карман-кенгуру -->
+        <path d="M138 286 L262 286 L278 362 L122 362 Z" fill="#000" opacity=".1"/>
+        <path d="M138 286 L262 286 L278 362 L122 362 Z" fill="none" stroke="#000" stroke-opacity=".3" stroke-width="2" stroke-dasharray="5 4"/>
+        <path d="M138 286 L122 362 M262 286 L278 362" stroke="#000" stroke-opacity=".35" stroke-width="5"/>
+        <!-- швы -->
+        <g fill="none" stroke="#000" stroke-opacity=".22" stroke-width="1.5" stroke-dasharray="4 4">
+          <path d="M130 104 L114 186"/><path d="M270 104 L286 186"/>
+          <path d="M112 374 Q200 388 288 374"/>
+        </g>
+        <!-- шнурки -->
+        <g stroke="var(--string, #efede6)" stroke-width="4" stroke-linecap="round" fill="none">
+          <path d="M186 122 Q181 160 182 210"/>
+          <path d="M214 122 Q219 164 218 216"/>
+        </g>
+        <rect x="178" y="206" width="8" height="16" rx="2" fill="var(--string, #efede6)"/>
+        <rect x="214" y="212" width="8" height="16" rx="2" fill="var(--string, #efede6)"/>
+        <!-- принт -->
+        <text x="200" y="262" text-anchor="middle" class="hoodie-print">ASKHA</text>
+        <text x="200" y="278" text-anchor="middle" class="hoodie-print-sub">STREET UNIFORM · 01</text>
+      </symbol>
+    </defs>
+  </svg>
+
+  <a class="skip" href="#drop">К дропу</a>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>DROP 01 LIVE</span><span>★</span><span>Бесплатная доставка от 7 000 ₽</span><span>★</span><span>480 GSM</span><span>★</span><span>Тираж 300 штук</span><span>★</span>
+      <span>DROP 01 LIVE</span><span>★</span><span>Бесплатная доставка от 7 000 ₽</span><span>★</span><span>480 GSM</span><span>★</span><span>Тираж 300 штук</span><span>★</span>
+    </div>
+  </div>
+
   <header class="nav">
-    <a class="logo" href="#">ASKHA</a>
-    <nav>
-      <a href="#product">Худи</a>
+    <a class="logo" href="#top" aria-label="ASKHA, на главную">ASKHA<sup>®</sup></a>
+    <nav class="nav-links" id="nav-links">
+      <a href="#drop">Дроп</a>
+      <a href="#spec">Спека</a>
       <a href="#sizes">Размеры</a>
-      <a href="#contact">Контакты</a>
+      <a href="#faq">FAQ</a>
     </nav>
+    <div class="nav-actions">
+      <button class="bag-btn" id="bag-open" type="button" aria-label="Открыть корзину">
+        Корзина <span class="bag-count" id="bag-count">0</span>
+      </button>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">Меню</button>
+    </div>
   </header>
 
-  <main>
+  <main id="top">
+    <!-- HERO -->
     <section class="hero">
-      <div class="hero-text">
-        <p class="eyebrow">Новая коллекция</p>
-        <h1>Askha Hoodie</h1>
-        <p class="lead">Плотный хлопок, свободный крой, вещь на каждый день.</p>
-        <a class="btn" href="#contact">Заказать</a>
+      <h1 class="hero-word" aria-label="ASKHA">
+        <span class="hero-word-fill">ASKHA</span>
+        <span class="hero-word-outline" aria-hidden="true">ASKHA</span>
+      </h1>
+
+      <div class="hero-stage">
+        <svg class="hero-hoodie" viewBox="0 0 400 420" style="color:#1a1a1a; --print:#c6ff00" role="img" aria-label="Худи ASKHA цвета Asphalt">
+          <use href="#hoodie"/>
+        </svg>
+
+        <svg class="badge" viewBox="0 0 200 200" aria-hidden="true">
+          <defs><path id="circle" d="M100 100 m-74 0 a74 74 0 1 1 148 0 a74 74 0 1 1 -148 0"/></defs>
+          <circle cx="100" cy="100" r="96" class="badge-bg"/>
+          <text class="badge-text"><textPath href="#circle">DROP 01 • STREET UNIFORM • 2026 • DROP 01 • STREET UNIFORM • 2026 •</textPath></text>
+          <text x="100" y="114" text-anchor="middle" class="badge-center">01</text>
+        </svg>
+
+        <span class="tape tape-1">HEAVY 480 GSM</span>
+        <span class="tape tape-2">MADE FOR CONCRETE</span>
       </div>
-      <div class="hero-image" role="img" aria-label="Место для фото худи">
-        <span>фото худи</span>
+
+      <div class="hero-meta">
+        <p class="hero-lead">Тяжёлые оверсайз худи<br>для улицы. Не для витрины.</p>
+        <div class="hero-cta">
+          <a class="btn btn-acid" href="#drop">Смотреть дроп ↓</a>
+          <span class="hero-stock"><i class="dot"></i> Осталось <b id="stock-left">87</b> из 300</span>
+        </div>
       </div>
     </section>
 
-    <section id="product" class="features">
-      <article>
-        <h2>Ткань</h2>
-        <p>Футер с начёсом, держит форму после стирки.</p>
-      </article>
-      <article>
-        <h2>Крой</h2>
-        <p>Оверсайз, спущенное плечо, глубокий капюшон.</p>
-      </article>
-      <article>
-        <h2>Детали</h2>
-        <p>Карман-кенгуру, плотные манжеты и низ.</p>
-      </article>
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>НОСИ ГРОМКО</span><span class="star">✶</span><span>ASKHA</span><span class="star">✶</span><span>STREET UNIFORM</span><span class="star">✶</span><span>НОСИ ГРОМКО</span><span class="star">✶</span><span>ASKHA</span><span class="star">✶</span><span>STREET UNIFORM</span><span class="star">✶</span>
+      </div>
+    </div>
+
+    <!-- DROP -->
+    <section class="drop" id="drop">
+      <div class="section-head">
+        <p class="label">[ 01 ] Коллекция</p>
+        <h2>Drop 01<br><span class="muted">Четыре цвета города</span></h2>
+      </div>
+
+      <div class="grid">
+        <article class="card" data-id="asphalt" data-name="ASKHA Hoodie — Asphalt" data-price="5490">
+          <div class="card-media" style="--bg:#d8d6cf">
+            <span class="card-tag">Бестселлер</span>
+            <svg viewBox="0 0 400 420" style="color:#1a1a1a; --print:#c6ff00" role="img" aria-label="Худи цвета Asphalt"><use href="#hoodie"/></svg>
+            <span class="card-num">01</span>
+          </div>
+          <div class="card-body">
+            <div class="card-title"><h3>Asphalt</h3><p class="price">5 490 ₽</p></div>
+            <p class="card-desc">Чёрный с кислотным принтом</p>
+            <div class="sizes-pick" role="radiogroup" aria-label="Размер">
+              <button type="button" role="radio" aria-checked="false">S</button>
+              <button type="button" role="radio" aria-checked="false">M</button>
+              <button type="button" role="radio" aria-checked="false">L</button>
+              <button type="button" role="radio" aria-checked="false">XL</button>
+            </div>
+            <button class="btn btn-block add" type="button">В корзину</button>
+          </div>
+        </article>
+
+        <article class="card" data-id="concrete" data-name="ASKHA Hoodie — Concrete" data-price="5490">
+          <div class="card-media" style="--bg:#2a2a2a">
+            <svg viewBox="0 0 400 420" style="color:#9c9a94; --print:#111; --string:#111" role="img" aria-label="Худи цвета Concrete"><use href="#hoodie"/></svg>
+            <span class="card-num">02</span>
+          </div>
+          <div class="card-body">
+            <div class="card-title"><h3>Concrete</h3><p class="price">5 490 ₽</p></div>
+            <p class="card-desc">Бетонно-серый, чёрный принт</p>
+            <div class="sizes-pick" role="radiogroup" aria-label="Размер">
+              <button type="button" role="radio" aria-checked="false">S</button>
+              <button type="button" role="radio" aria-checked="false">M</button>
+              <button type="button" role="radio" aria-checked="false">L</button>
+              <button type="button" role="radio" aria-checked="false">XL</button>
+            </div>
+            <button class="btn btn-block add" type="button">В корзину</button>
+          </div>
+        </article>
+
+        <article class="card" data-id="acid" data-name="ASKHA Hoodie — Acid" data-price="5990">
+          <div class="card-media" style="--bg:#111">
+            <span class="card-tag card-tag-hot">Limited 50</span>
+            <svg viewBox="0 0 400 420" style="color:#c6ff00; --print:#111; --string:#111" role="img" aria-label="Худи цвета Acid"><use href="#hoodie"/></svg>
+            <span class="card-num">03</span>
+          </div>
+          <div class="card-body">
+            <div class="card-title"><h3>Acid</h3><p class="price">5 990 ₽</p></div>
+            <p class="card-desc">Кислотный лайм, тираж 50 штук</p>
+            <div class="sizes-pick" role="radiogroup" aria-label="Размер">
+              <button type="button" role="radio" aria-checked="false">S</button>
+              <button type="button" role="radio" aria-checked="false">M</button>
+              <button type="button" role="radio" aria-checked="false">L</button>
+              <button type="button" role="radio" aria-checked="false" disabled title="Нет в наличии">XL</button>
+            </div>
+            <button class="btn btn-block add" type="button">В корзину</button>
+          </div>
+        </article>
+
+        <article class="card" data-id="brick" data-name="ASKHA Hoodie — Brick" data-price="5490">
+          <div class="card-media" style="--bg:#e9e6dd">
+            <svg viewBox="0 0 400 420" style="color:#b3401f; --print:#efede6" role="img" aria-label="Худи цвета Brick"><use href="#hoodie"/></svg>
+            <span class="card-num">04</span>
+          </div>
+          <div class="card-body">
+            <div class="card-title"><h3>Brick</h3><p class="price">5 490 ₽</p></div>
+            <p class="card-desc">Кирпично-рыжий, молочный принт</p>
+            <div class="sizes-pick" role="radiogroup" aria-label="Размер">
+              <button type="button" role="radio" aria-checked="false">S</button>
+              <button type="button" role="radio" aria-checked="false">M</button>
+              <button type="button" role="radio" aria-checked="false">L</button>
+              <button type="button" role="radio" aria-checked="false">XL</button>
+            </div>
+            <button class="btn btn-block add" type="button">В корзину</button>
+          </div>
+        </article>
+      </div>
     </section>
 
-    <section id="sizes" class="sizes">
-      <h2>Размеры</h2>
-      <table>
-        <thead>
-          <tr><th>Размер</th><th>Ширина, см</th><th>Длина, см</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>S</td><td>—</td><td>—</td></tr>
-          <tr><td>M</td><td>—</td><td>—</td></tr>
-          <tr><td>L</td><td>—</td><td>—</td></tr>
-          <tr><td>XL</td><td>—</td><td>—</td></tr>
-        </tbody>
-      </table>
+    <!-- MANIFEST -->
+    <section class="manifest">
+      <p class="label">[ 02 ] Манифест</p>
+      <p class="manifest-text">
+        Мы шьём худи, которые <mark>переживут</mark> твои кроссовки. Плотный хлопок, двойной капюшон,
+        крой, в котором <span class="strike">удобно</span> <span class="scribble">свободно</span> двигаться.
+        Без сезонов, без распродаж, без лишнего шума. Только <mark>улица</mark>.
+      </p>
     </section>
 
-    <section id="contact" class="contact">
-      <h2>Заказать</h2>
-      <p>Напишите нам, чтобы узнать цену и наличие.</p>
-      <a class="btn" href="#">Написать</a>
+    <!-- SPEC -->
+    <section class="spec" id="spec">
+      <div class="section-head">
+        <p class="label">[ 03 ] Спецификация</p>
+        <h2>Что внутри</h2>
+      </div>
+      <div class="spec-wrap">
+        <div class="tag-label">
+          <div class="tag-hole"></div>
+          <p class="tag-brand">ASKHA®</p>
+          <p class="tag-line">STREET UNIFORM / DROP 01</p>
+          <dl>
+            <div><dt>Ткань</dt><dd>100% хлопок, футер 3-нитка</dd></div>
+            <div><dt>Плотность</dt><dd>480 GSM</dd></div>
+            <div><dt>Крой</dt><dd>Oversize, спущенное плечо</dd></div>
+            <div><dt>Капюшон</dt><dd>Двойной, плоский шнурок</dd></div>
+            <div><dt>Обработка</dt><dd>Garment dye, без усадки</dd></div>
+            <div><dt>Уход</dt><dd>30°, наизнанку, без сушилки</dd></div>
+          </dl>
+          <p class="tag-barcode" aria-hidden="true">|||| | ||| || |||| | || ||| | ||||</p>
+        </div>
+        <ul class="spec-list">
+          <li><b>480</b><span>грамм на м². Держит форму и не просвечивает.</span></li>
+          <li><b>2×</b><span>слоя на капюшоне. Стоит, а не висит.</span></li>
+          <li><b>0%</b><span>усадки после стирки за счёт окраски готового изделия.</span></li>
+          <li><b>300</b><span>штук на весь дроп. Повторного тиража не будет.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SIZES -->
+    <section class="sizes" id="sizes">
+      <div class="section-head">
+        <p class="label">[ 04 ] Размеры</p>
+        <h2>Размерная сетка</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Размер</th><th>Ширина груди</th><th>Длина</th><th>Рукав</th><th>Рост</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>S</td><td>62 см</td><td>70 см</td><td>58 см</td><td>160–170</td></tr>
+            <tr><td>M</td><td>65 см</td><td>72 см</td><td>60 см</td><td>170–178</td></tr>
+            <tr><td>L</td><td>68 см</td><td>74 см</td><td>62 см</td><td>178–186</td></tr>
+            <tr><td>XL</td><td>71 см</td><td>76 см</td><td>64 см</td><td>186–195</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Крой оверсайз. Если хочешь ближе к телу, бери на размер меньше.</p>
+    </section>
+
+    <!-- NEXT DROP -->
+    <section class="next">
+      <p class="label">[ 05 ] Следующий дроп</p>
+      <h2 class="next-title">Drop 02 через</h2>
+      <div class="countdown" id="countdown" data-target="2027-03-01T12:00:00+03:00">
+        <div><b data-unit="d">00</b><span>дней</span></div>
+        <div><b data-unit="h">00</b><span>часов</span></div>
+        <div><b data-unit="m">00</b><span>минут</span></div>
+        <div><b data-unit="s">00</b><span>секунд</span></div>
+      </div>
+      <p class="next-sub">1 марта 2027, 12:00 по Москве</p>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" id="faq">
+      <div class="section-head">
+        <p class="label">[ 06 ] FAQ</p>
+        <h2>Вопросы</h2>
+      </div>
+      <details>
+        <summary>Сколько идёт доставка?</summary>
+        <p>По Москве 1–2 дня, по России 3–7 дней. Отправляем в течение суток после заказа.</p>
+      </details>
+      <details>
+        <summary>Можно вернуть, если не подошёл размер?</summary>
+        <p>Да, в течение 14 дней, если вещь не носили и сохранили бирки. Обмен размера бесплатный.</p>
+      </details>
+      <details>
+        <summary>Будет ли повторный тираж?</summary>
+        <p>Нет. Каждый дроп выходит один раз. Следи за таймером и нашими соцсетями.</p>
+      </details>
+      <details>
+        <summary>Как стирать?</summary>
+        <p>При 30°, наизнанку, без отжима на максимум и без сушильной машины. Принт не трескается.</p>
+      </details>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+      <h2>Есть вопрос<br>или коллаб?</h2>
+      <div class="contact-links">
+        <a class="btn btn-acid" href="#" data-placeholder>Telegram ↗</a>
+        <a class="btn btn-ghost" href="#" data-placeholder>Instagram ↗</a>
+        <a class="btn btn-ghost" href="#" data-placeholder>Почта ↗</a>
+      </div>
     </section>
   </main>
 
   <footer class="footer">
-    <p>© 2026 Askha</p>
+    <p class="footer-word" aria-hidden="true">ASKHA</p>
+    <div class="footer-row">
+      <span>© <span id="year">2026</span> ASKHA</span>
+      <span>Street Uniform</span>
+      <a href="#top">Наверх ↑</a>
+    </div>
   </footer>
+
+  <!-- КОРЗИНА -->
+  <div class="overlay" id="overlay" hidden></div>
+  <aside class="drawer" id="drawer" aria-label="Корзина" aria-hidden="true">
+    <div class="drawer-head">
+      <h2>Корзина</h2>
+      <button class="drawer-close" id="bag-close" type="button" aria-label="Закрыть корзину">✕</button>
+    </div>
+    <ul class="drawer-list" id="bag-list"></ul>
+    <p class="drawer-empty" id="bag-empty">Пусто. Пока.</p>
+    <div class="drawer-foot">
+      <div class="drawer-total"><span>Итого</span><b id="bag-total">0 ₽</b></div>
+      <button class="btn btn-acid btn-block" id="checkout" type="button">Оформить</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/main.js" defer></script>
 </body>
 </html>
